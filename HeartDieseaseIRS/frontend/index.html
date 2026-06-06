@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HeartCareIR - Heart Disease Medical Document Retrieval System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="app-header">
+        <div class="header-content">
+            <h2 class="logo" id="appLogo"><i class="fa-solid fa-heart-pulse"></i> Heart<span>CareIR</span></h2>
+            <div class="global-search-container">
+                <div class="search-input-wrapper">
+                    <i class="fa-solid fa-magnifying-glass global-search-icon"></i>
+                    <input type="text" id="globalSearchInput" placeholder="Search heart disease symptoms, diagnosis, treatment, prevention, and research documents...">
+                    <button id="clearSearchBtn" class="hidden"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button id="toggleDashboardBtn" class="btn-dash"><i class="fa-solid fa-chart-pie"></i> Medical Analytics</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero-panel" aria-label="HeartCareIR overview">
+        <div class="hero-inner">
+            <div class="hero-left">
+                <div class="hero-illustration" aria-hidden="true">
+                    <div class="hero-heart-badge">
+                        <i class="fa-solid fa-heart-pulse"></i>
+                    </div>
+                    <svg class="ecg-mini" viewBox="0 0 420 120" preserveAspectRatio="none" aria-hidden="true">
+                        <path d="M0 70 L20 70 L40 75 L60 60 L80 65 L100 52 L120 60 L140 40 L160 55 L180 50 L200 35 L220 45 L240 25 L260 38 L280 55 L300 50 L320 62 L340 58 L360 70 L380 66 L400 72 L420 70" fill="none" stroke="rgba(220,38,38,0.55)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M0 70 L20 70 L40 75 L60 60 L80 65 L100 52 L120 60 L140 40 L160 55 L180 50 L200 35 L220 45 L240 25 L260 38 L280 55 L300 50 L320 62 L340 58 L360 70 L380 66 L400 72 L420 70" fill="none" stroke="rgba(254,226,226,0.55)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity="0.35"/>
+                    </svg>
+
+                    <div class="float-hearts" aria-hidden="true">
+                        <i class="fa-solid fa-heart float-heart f1"></i>
+                        <i class="fa-solid fa-heart float-heart f2"></i>
+                        <i class="fa-solid fa-heart float-heart f3"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-right">
+                <p class="hero-subtitle">
+                    Search, retrieve and explore heart disease research, diagnosis, treatment and prevention documents.
+                </p>
+                <div class="hero-submeta">
+                    <span class="engine-pill"><i class="fa-solid fa-brain"></i> Engine: Apache Lucene BM25</span>
+                    <span class="engine-pill"><i class="fa-solid fa-sliders"></i> Ranking: BM25</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="app-container">
+        
+        <aside class="control-sidebar">
+            <div class="sidebar-section">
+                <h3><i class="fa-solid fa-sliders"></i> Clinical Query Refinement</h3>
+                <p class="section-subtitle">Refine your clinical search parameters</p>
+            </div>
+            
+            <div class="sidebar-section">
+                <label class="control-label">Publication Window</label>
+                <select id="filterDate" class="classic-select">
+                    <option value="all">Anytime (All Years)</option>
+                    <option value="2026">2026 Publications</option>
+                    <option value="2025">2025 Publications</option>
+                    <option value="2024">2024 Publications</option>
+                    <option value="2023">2023 Publications</option>
+                    <option value="2022">2022 Publications</option>
+                    <option value="2021">2021 Publications</option>
+                    <option value="2020">2020 Publications</option>
+                    <option value="2019">2019 Publications</option>
+                    <option value="2018">2018 Publications</option>
+                    <option value="2017">2017 Publications</option>
+                    <option value="2016">2016 Publications</option>
+                    <option value="2015">2015 Publications</option>
+                    <option value="2014">2014 Publications</option>
+                    <option value="2013">2013 Publications</option>
+                    <option value="2012">2012 Publications</option>
+                    <option value="2011">2011 Publications</option>
+                    <option value="2010">2010 Publications</option>
+                    <option value="2009">2009 Publications</option>
+                    <option value="2008">2008 Publications</option>
+                    <option value="2007">2007 Publications</option>
+                    <option value="2006">2006 Publications</option>
+                    <option value="2005">2005 Publications</option>
+                    <option value="2004">2004 Publications</option>
+                    <option value="2003">2003 Publications</option>
+                    <option value="2002">2002 Publications</option>
+                    <option value="2001">2001 Publications</option>
+                    <option value="2000">2000 Publications</option>
+                    <option value="1999">1999 Publications</option>
+                    <option value="1998">1998 Publications</option>
+                    <option value="1997">1997 Publications</option>
+                    <option value="1996">1996 Publications</option>
+                    <option value="1995">1995 Publications</option>
+                    <option value="1994">1994 Publications</option>
+                    <option value="1993">1993 Publications</option>
+                    <option value="1992">1992 Publications</option>
+                    <option value="1991">1991 Publications</option>
+                    <option value="1990">1990 Publications</option>
+                </select>
+            </div>
+
+            <button id="resetAllFilters" class="btn-secondary-link"><i class="fa-solid fa-arrow-rotate-left"></i> Reset Filters</button>
+        </aside>
+
+        <section class="main-content-stage">
+            
+            <div id="analyticsDashboard" class="dashboard-panel hidden">
+                <div class="dashboard-header">
+                    <h4><i class="fa-solid fa-stethoscope"></i> Medical Document Metrics</h4>
+                    <span class="badge-live">Live Overview</span>
+                </div>
+
+                <div class="dashboard-stats-grid" aria-label="Medical statistics">
+                    <div class="stat-card">
+                        <div class="stat-label">Search Engine</div>
+                        <div class="stat-value">Apache Lucene</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Ranking Model</div>
+                        <div class="stat-value">BM25</div>
+                    </div>
+                </div>
+
+                <div class="metrics-main-content" style="width: 100%; margin-bottom: 1.5rem;">
+                    <div style="display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 1.5rem; align-items: stretch; width: 100%;">
+
+                        <div class="chart-card" id="yearChartCard" style="margin: 0; min-height: 250px; padding: 1.25rem;">
+                            <h3 class="control-label" style="margin-bottom: 1rem; font-weight: 700; font-size: 0.95rem; color: #1e293b;">DOCUMENTS BY PUBLICATION YEAR</h3>
+                            <div id="yearChart" style="display: flex; flex-direction: column; gap: 0.5rem;">
+                                </div>
+                        </div>
+
+                        <div class="chart-card" id="rightMetricsCard" style="margin: 0; display: flex; flex-direction: column; justify-content: space-between; min-height: 250px; padding: 1.25rem;">
+                            <div class="format-mini-block">
+                                <h3 class="control-label" style="margin-bottom: 0.5rem; font-weight: 700; font-size: 0.95rem; color: #1e293b;">DOCUMENT FORMAT DISTRIBUTION</h3>
+                                <div id="typeChart">
+                                    </div>
+                            </div>
+
+                            <hr style="border: 0; border-top: 1px dashed rgba(0,0,0,0.1); margin: 0.5rem 0;">
+
+                        
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="serp-status-bar">
+                <div class="status-left">
+                    <span id="totalResultsBadge" class="results-badge">0 hits</span>
+                    <span id="executionSpeed" class="speed-indicator">in 0.00ms</span>
+                </div>
+                <div class="status-right">
+                    <span class="engine-tag">Engine: Apache Lucene BM25</span>
+                </div>
+            </div>
+
+            <div id="spellCorrectionWrapper" class="suggestion-banner hidden">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Did you mean: <span id="suggestedKeywordLink">keyword</span>?
+            </div>
+
+            <div id="serpResultsContainer" class="serp-cards-list"></div>
+
+            <div id="paginationContainer" class="pagination-wrapper">
+                <button id="prevPageBtn" class="nav-btn"><i class="fa-solid fa-arrow-left"></i> Previous</button>
+                <span id="pageProgressIndicator">Page 1 of 1</span>
+                <button id="nextPageBtn" class="nav-btn">Next <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
